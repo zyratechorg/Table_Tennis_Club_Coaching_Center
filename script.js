@@ -14,11 +14,7 @@ function toggleTheme() {
 }
 
 function updateThemeIcon(btn, isDark) {
-    const icon = btn.querySelector('i');
-    if (icon) {
-        icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
-        lucide.createIcons();
-    }
+    // Theme icon transitions are handled smoothly via CSS selectors
 }
 
 // RTL Management

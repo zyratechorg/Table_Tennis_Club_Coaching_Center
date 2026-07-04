@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Academy Gallery | SpinMaster Table Tennis Academy</title>
+    <title>Academy Gallery | Apex Spin Table Tennis Academy</title>
     <meta name="description"
         content="View our academy media gallery. Browse photos of coaching sessions, matches, club events, and training programs.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;430&family=Poppins:wght@500;540;580&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=1.1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -23,15 +23,34 @@
         <div class="container nav-container">
             <a href="index.html" class="logo">
                 <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 50" width="180" height="50" style="height: 40px; width: auto; max-width: 180px;">
-                    <g transform="translate(6, 4)">
-                        <rect x="13" y="24" width="5" height="13" rx="1.5" fill="#F4A261" />
-                        <circle cx="15.5" cy="15.5" r="11.5" fill="#E63946" />
-                        <circle cx="15.5" cy="15.5" r="10" fill="none" stroke="#F8FAFC" stroke-width="1" opacity="0.9" />
-                        <circle cx="27.5" cy="24" r="4.2" fill="#F4A261" stroke="#FFFFFF" stroke-width="0.8" />
-                        <path d="M 28 17 A 9 9 0 0 1 33 21" stroke="#F4A261" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.8" />
+                    <defs>
+                        <linearGradient id="apexGrad" x1="0" y1="1" x2="0" y2="0">
+                            <stop offset="0%" stop-color="#1D3557" />
+                            <stop offset="100%" stop-color="#E63946" />
+                        </linearGradient>
+                        <linearGradient id="ballGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FFF" />
+                            <stop offset="40%" stop-color="#FFE3CC" />
+                            <stop offset="100%" stop-color="#F4A261" />
+                        </linearGradient>
+                        <linearGradient id="trailGrad" x1="0" y1="1" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#E63946" stop-opacity="0.2" />
+                            <stop offset="100%" stop-color="#E63946" stop-opacity="1" />
+                        </linearGradient>
+                        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#E63946" flood-opacity="0.3" />
+                        </filter>
+                    </defs>
+                    <g transform="translate(4, 2)">
+                        <path d="M 22,8 L 8,36 C 7.5,37 8.2,38 9.2,38 L 34.8,38 C 35.8,38 36.5,37 36,36 L 22,8 Z" fill="url(#apexGrad)" />
+                        <path d="M 22,12 L 12,34 L 32,34 Z" fill="#1D3557" opacity="0.15" />
+                        <path d="M 22,8 L 22,38" stroke="var(--surface)" stroke-width="2.5" opacity="0.3" stroke-linecap="round" />
+                        <path d="M 6,34 C 4,20 18,10 32,15" stroke="url(#trailGrad)" stroke-width="2.8" stroke-linecap="round" fill="none" />
+                        <circle cx="32" cy="15" r="5" fill="url(#ballGrad)" filter="url(#glow)" />
+                        <path d="M 29.5,13 A 5,5 0 0,0 33,18" stroke="#FFF" stroke-width="0.6" fill="none" opacity="0.7" />
                     </g>
-                    <text x="50" y="24" font-family="'Poppins', sans-serif" font-weight="700" font-size="14" fill="var(--text)" letter-spacing="0.5">SPINMASTER</text>
-                    <text x="50" y="38" font-family="'Poppins', sans-serif" font-weight="500" font-size="10" fill="#F4A261" letter-spacing="1">TT ACADEMY</text>
+                    <text x="50" y="24" font-family="'Poppins', sans-serif" font-weight="800" font-size="14.5" fill="var(--text)" letter-spacing="1">APEX SPIN</text>
+                    <text x="50" y="38" font-family="'Poppins', sans-serif" font-weight="600" font-size="8.5" fill="#F4A261" letter-spacing="1.5">TT ACADEMY</text>
                 </svg>
             </a>
             <nav class="nav-links">
@@ -44,10 +63,15 @@
                 <a href="contact.html">Contact</a>
             </nav>
             <div class="header-actions">
-                <button id="rtl-toggle" class="btn btn-outline"
-                    style="padding: 0.5rem 1rem; font-size: 0.8rem;">RTL</button>
-                <button id="theme-toggle" class="toggle-btn"><i data-lucide="moon"></i></button>
-                <a href="login.html" class="btn btn-primary">Login</a>
+                <div class="nav-controls-group">
+                    <button id="rtl-toggle" class="control-btn" title="Toggle RTL/LTR">RTL</button>
+                    <div class="control-separator"></div>
+                    <button id="theme-toggle" class="control-btn" title="Toggle Theme">
+                        <i data-lucide="sun" class="theme-icon-sun"></i>
+                        <i data-lucide="moon" class="theme-icon-moon"></i>
+                    </button>
+                </div>
+                <a href="login.html" class="btn btn-primary login-btn">Login</a>
                 <button id="mobile-menu-btn" class="toggle-btn mobile-only" title="Menu">
                     <i data-lucide="menu"></i>
                 </button>
@@ -77,7 +101,7 @@
         <div class="hero-bg" style="background-image: url('https://c1.wallpaperflare.com/preview/920/420/10/table-tennis-ping-pong-passion-sport.jpg');"></div>
         <div class="container">
             <div class="hero-content">
-                <h1>Academy Gallery: <br><span style="color: var(--accent);">Life at SpinMaster.</span></h1>
+                <h1>Academy Gallery: <br><span style="color: var(--accent);">Life at Apex Spin.</span></h1>
                 <p>Browse through photos of coaching sessions, competitive league matches, developmental junior classes, and training events.</p>
             </div>
         </div>
@@ -195,7 +219,7 @@
         <div class="container">
             <div style="text-align: center; margin-bottom: 4rem;">
                 <span style="color: var(--primary); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px;">SOCIAL FEED</span>
-                <h2 style="font-size: 2.5rem; margin-top: 0.5rem;">Shared Moments #SpinMasterTT</h2>
+                <h2 style="font-size: 2.5rem; margin-top: 0.5rem;">Shared Moments #Apex SpinTT</h2>
                 <p style="color: var(--text-muted);">Follow our official channels for daily training updates, player highlights, and academy life.</p>
             </div>
             
@@ -233,7 +257,7 @@
                     <img src="https://t3.ftcdn.net/jpg/01/65/93/12/360_F_165931263_HQ20AIEvU2Uy1RiYQxdqTlrRW6NbYFNg.jpg" alt="Instagram Post" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.7); display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; color: white;">
                         <i data-lucide="instagram" style="margin-bottom: 0.5rem;"></i>
-                        <span style="font-weight: 600; font-size: 0.95rem;">@spinmaster_academy</span>
+                        <span style="font-weight: 600; font-size: 0.95rem;">@apexspin_academy</span>
                         <span style="font-size: 0.8rem; opacity: 0.8; margin-top: 0.25rem;">412 Likes</span>
                     </div>
                 </div>
@@ -269,7 +293,7 @@
                     <div style="padding: 2rem; display: flex; flex-direction: column; flex-grow: 1;">
                         <h3 style="margin: 0 0 0.25rem; font-size: 1.3rem;">Marcus Vance</h3>
                         <p style="color: var(--accent); font-weight: 600; font-size: 0.9rem; margin-bottom: 1rem;">Under-18 Men's Singles Gold</p>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin: 0;">Joined SpinMaster as a junior in 2023. Under Coach Elena's mentoring, he increased his USATT rating by 400 points and clinched the state title.</p>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin: 0;">Joined Apex Spin as a junior in 2023. Under Coach Elena's mentoring, he increased his USATT rating by 400 points and clinched the state title.</p>
                     </div>
                 </div>
                 <!-- Champion 2 -->
@@ -317,16 +341,35 @@
                 <div>
                     <a href="index.html" class="logo" style="margin-bottom: 1.5rem;">
                         <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 50" width="180" height="50" style="height: 40px; width: auto; max-width: 180px;">
-                            <g transform="translate(6, 4)">
-                                <rect x="13" y="24" width="5" height="13" rx="1.5" fill="#F4A261" />
-                                <circle cx="15.5" cy="15.5" r="11.5" fill="#E63946" />
-                                <circle cx="15.5" cy="15.5" r="10" fill="none" stroke="#F8FAFC" stroke-width="1" opacity="0.9" />
-                                <circle cx="27.5" cy="24" r="4.2" fill="#F4A261" stroke="#FFFFFF" stroke-width="0.8" />
-                                <path d="M 28 17 A 9 9 0 0 1 33 21" stroke="#F4A261" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.8" />
-                            </g>
-                            <text x="50" y="24" font-family="'Poppins', sans-serif" font-weight="700" font-size="14" fill="var(--text)" letter-spacing="0.5">SPINMASTER</text>
-                            <text x="50" y="38" font-family="'Poppins', sans-serif" font-weight="500" font-size="10" fill="#F4A261" letter-spacing="1">TT ACADEMY</text>
-                        </svg>
+                    <defs>
+                        <linearGradient id="apexGrad" x1="0" y1="1" x2="0" y2="0">
+                            <stop offset="0%" stop-color="#1D3557" />
+                            <stop offset="100%" stop-color="#E63946" />
+                        </linearGradient>
+                        <linearGradient id="ballGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FFF" />
+                            <stop offset="40%" stop-color="#FFE3CC" />
+                            <stop offset="100%" stop-color="#F4A261" />
+                        </linearGradient>
+                        <linearGradient id="trailGrad" x1="0" y1="1" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#E63946" stop-opacity="0.2" />
+                            <stop offset="100%" stop-color="#E63946" stop-opacity="1" />
+                        </linearGradient>
+                        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#E63946" flood-opacity="0.3" />
+                        </filter>
+                    </defs>
+                    <g transform="translate(4, 2)">
+                        <path d="M 22,8 L 8,36 C 7.5,37 8.2,38 9.2,38 L 34.8,38 C 35.8,38 36.5,37 36,36 L 22,8 Z" fill="url(#apexGrad)" />
+                        <path d="M 22,12 L 12,34 L 32,34 Z" fill="#1D3557" opacity="0.15" />
+                        <path d="M 22,8 L 22,38" stroke="var(--surface)" stroke-width="2.5" opacity="0.3" stroke-linecap="round" />
+                        <path d="M 6,34 C 4,20 18,10 32,15" stroke="url(#trailGrad)" stroke-width="2.8" stroke-linecap="round" fill="none" />
+                        <circle cx="32" cy="15" r="5" fill="url(#ballGrad)" filter="url(#glow)" />
+                        <path d="M 29.5,13 A 5,5 0 0,0 33,18" stroke="#FFF" stroke-width="0.6" fill="none" opacity="0.7" />
+                    </g>
+                    <text x="50" y="24" font-family="'Poppins', sans-serif" font-weight="800" font-size="14.5" fill="var(--text)" letter-spacing="1">APEX SPIN</text>
+                    <text x="50" y="38" font-family="'Poppins', sans-serif" font-weight="600" font-size="8.5" fill="#F4A261" letter-spacing="1.5">TT ACADEMY</text>
+                </svg>
                     </a>
                     <p style="color: var(--text-muted);">Helping players of every age improve technique, confidence, and competitive performance through expert table tennis coaching.</p>
                     <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
@@ -367,7 +410,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 SpinMaster Table Tennis Academy. All rights reserved. | <a href="#" style="text-decoration: underline;">Terms of Service</a> | <a href="#" style="text-decoration: underline;">Privacy Policy</a></p>
+                <p>&copy; 2026 Apex Spin Table Tennis Academy. All rights reserved. | <a href="#" style="text-decoration: underline;">Terms of Service</a> | <a href="#" style="text-decoration: underline;">Privacy Policy</a></p>
                 <a href="#" class="back-to-top" title="Back to Top">
                     <i data-lucide="arrow-up"></i>
                 </a>
