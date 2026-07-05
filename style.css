@@ -1445,17 +1445,18 @@ footer {
 /* Login page mobile: Remember me / Forgot Password row */
 @media (max-width: 480px) {
     .auth-wrapper {
-        padding: 1.5rem !important;
+        padding: 4.5rem 1.5rem 1.5rem !important;
+        align-items: flex-start !important;
     }
 
     .auth-toggles-container {
-        top: 1.5rem;
-        right: 1.5rem;
+        top: 1rem;
+        right: 1rem;
     }
 
     [dir="rtl"] .auth-toggles-container {
         right: auto;
-        left: 1.5rem;
+        left: 1rem;
     }
 
     .auth-card {
@@ -1495,36 +1496,36 @@ footer {
 }
 
 [data-theme="dark"] .arena-rating-number {
-    color: var(--accent) !important;
+    color: var(--primary) !important;
 }
 
 /* Contrast fixes for About Page in Dark Mode */
 [data-theme="dark"] .vision-icon {
-    color: var(--accent) !important;
-    background: rgba(244, 162, 97, 0.1) !important;
+    color: var(--primary) !important;
+    background: rgba(230, 57, 70, 0.1) !important;
 }
 
 [data-theme="dark"] .elena-role {
-    color: var(--accent) !important;
+    color: var(--primary) !important;
 }
 
 [data-theme="dark"] .elena-img {
-    border-color: var(--accent) !important;
+    border-color: var(--primary) !important;
 }
 
 /* Contrast fix for Plans Page in Dark Mode */
 [data-theme="dark"] .guest-pass-icon {
-    color: var(--accent) !important;
-    background: rgba(244, 162, 97, 0.1) !important;
+    color: var(--primary) !important;
+    background: rgba(230, 57, 70, 0.1) !important;
 }
 
 /* Contrast fixes for Gallery Page in Dark Mode */
 [data-theme="dark"] .hq-subheading {
-    color: var(--accent) !important;
+    color: var(--primary) !important;
 }
 
 [data-theme="dark"] .hq-check-icon {
-    color: var(--accent) !important;
+    color: var(--primary) !important;
 }
 
 /* Gallery Page Champions Grid Alignment Fix */
